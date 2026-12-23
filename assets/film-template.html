@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>情景短片 · 主题中立样板</title>
+<style>
+:root{--night:#10211f;--coal:#17221f;--paper:#f3f0e6;--sheet:#fffcf3;--ink:#1e302d;--muted:#526660;--line:#b8c0b4;--hot:#ae3c25;--light:#ff9b78;--mint:#b6dacf;--g:#357462;--rule:rgba(204,230,216,.27);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:'PingFang SC','Microsoft YaHei',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC',SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#091311;font-family:var(--sans);overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f3b29c;outline-offset:3px}
+#player{height:100vh;height:100dvh;display:flex;flex-direction:column}#screen{flex:1;min-height:0;position:relative;overflow:hidden}
+#film{position:absolute;top:50%;left:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:var(--paper)}
+.shot{position:absolute;inset:0;padding:0 76px;display:none;isolation:isolate;background:var(--paper);color:var(--ink);overflow:hidden}.shot.on{display:block}
+.night{background:var(--night);color:var(--paper)}
+.shot:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23666655' opacity='.19' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");background-size:135px}
+.mast,.folio{position:absolute;left:76px;right:76px;display:flex;justify-content:space-between;align-items:center;font:15px/1.4 var(--mono),var(--sans);letter-spacing:.07em}.mast{top:34px;padding-bottom:15px;border-bottom:1px solid var(--line)}.mast b{font:650 18px var(--sans);letter-spacing:.08em}.folio{bottom:26px;color:var(--muted)}.night .mast{border-color:var(--rule)}.night .folio,.night .caption,.night .over{color:var(--mint)}
+.body{position:relative;top:118px;max-width:1288px}.over{font:600 18px/1.4 var(--mono),var(--sans);letter-spacing:.09em;color:var(--g);margin:0 0 18px}.night .over{color:var(--mint)}
+.head{font-family:var(--serif);font-size:64px;line-height:1.16;letter-spacing:-.045em;margin:0 0 20px}.sub{font-size:24px;line-height:1.6;margin:0;max-width:1000px}.caption{font:17px/1.5 var(--mono),var(--sans);color:var(--muted)}
+.hero .head{font-size:86px;color:var(--paper)}.hero .sub{color:var(--mint)}.hero .accent{color:var(--light)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.step{border:1px solid var(--line);padding:24px;background:var(--sheet)}.step.active{border:2px solid var(--hot);background:#f4dbc6}.step.done{background:#e0e9dc}.step .no{font:18px var(--mono);color:var(--g)}.step h3{font:600 30px var(--serif);margin:14px 0 8px}.step p{font-size:19px;line-height:1.55;color:var(--muted);margin:0}
+.refs{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.refs button{background:transparent;border:1px solid #899b8a;color:#2b5046;font:16px/1.45 var(--sans);padding:7px 13px}.refs button:hover{background:#dce6d9}
+[data-at]{will-change:transform,opacity}
+#nav{flex:0 0 auto;display:flex;gap:14px;align-items:center;justify-content:center;padding:10px 16px max(10px,env(safe-area-inset-bottom));color:#e8eee7;background:#10201d;border-top:1px solid #31443d;font:14px var(--mono),var(--sans);z-index:10;min-height:54px}
+.ctl{border:1px solid #54695e;color:#f1f4ee;background:#1e332d;min-width:35px;height:31px;padding:4px 8px}.ctl:hover{background:#385047}#scrub{accent-color:#ef9b7d;width:min(32vw,510px);cursor:pointer}#time{font-variant-numeric:tabular-nums}#chapter{width:210px;color:#bbcec3;white-space:nowrap}
+#restore{display:none;position:fixed;right:10px;bottom:10px;opacity:0;z-index:14}.clean #nav{display:none}.clean #restore{display:block}.clean #restore:hover,.clean #restore:focus-visible{opacity:1}
+html.mobile #film{position:relative;left:0;top:0;transform:none;width:100%;max-width:680px;height:auto;min-height:100%;margin:auto}
+html.mobile #screen{overflow:auto;background:var(--paper)}html.mobile .shot{position:relative;padding:22px 20px 24px;min-height:calc(100dvh - 65px)}html.mobile .shot svg{max-width:100%;height:auto}
+html.mobile .mast,html.mobile .folio{position:static}html.mobile .mast{font-size:10px}html.mobile .body{top:0;margin-top:28px}html.mobile .head,html.mobile .hero .head{font-size:36px}html.mobile .sub{font-size:17px}
+html.mobile .steps{grid-template-columns:1fr;gap:10px;margin-top:18px}html.mobile .step{padding:14px}html.mobile .step h3{font-size:22px}html.mobile .step p{font-size:15px}
+html.mobile #nav{gap:6px;flex-wrap:wrap;padding:6px}html.mobile #chapter{display:none}html.mobile #scrub{width:20vw}
+</style></head><body><div id="player"><main aria-label="情景短片" id="screen"><div id="film">
+
+<section class="shot night hero" data-len="8" data-name="开场">
+  <div class="body"><p class="over" data-at=".3">SCENE 01　/　开场</p>
+    <h1 class="head" data-at=".8">一句<span class="accent">能记住的判断</span></h1>
+    <p class="sub" data-at="1.8">把结论放在最前面，再让后面的每一幕去证明它。</p>
+    <p class="caption" data-at="3.0">主题中立样板 · 替换文案、图解与秒点即可开始</p></div>
+</section>
+
+<section class="shot" data-len="12" data-name="三段推进">
+  <div class="body"><p class="over" data-at=".2">SCENE 02　/　脚本化镜头示例</p>
+    <h2 class="head" data-at=".6">按秒推进的结构</h2>
+    <p class="sub" data-at="1.1">下方三块由 sceneHook(name, local) 依时间高亮，不写 CSS 动画。</p>
+    <div class="steps" id="steps">
+      <div class="step" data-step="0"><span class="no">01</span><h3>先给结论</h3><p>一句话说清这一幕要立住什么判断。</p></div>
+      <div class="step" data-step="1"><span class="no">02</span><h3>再给依据</h3><p>用图解、对照或剖面把结构摆出来。</p></div>
+      <div class="step" data-step="2"><span class="no">03</span><h3>最后给动作</h3><p>收束到一条可执行的下一步。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shot night" data-len="10" data-name="收束与回看">
+  <div class="body"><p class="over" data-at=".3">SCENE 03　/　回看</p>
+    <h2 class="head" data-at=".8">每个判断，都能点回出处</h2>
+    <p class="sub" data-at="1.6">点下面的按钮，播放头会跳回对应镜头并暂停。</p>
+    <div class="refs" data-at="2.6">
+      <button data-jump="开场">回看 · 开场</button>
+      <button data-jump="三段推进">回看 · 三段推进</button>
+    </div>
+  </div>
+</section>
+
+</div></main><nav aria-label="影片控制" id="nav">
+<button class="ctl" id="prev" title="上一幕（←）" aria-label="上一幕">◀</button>
+<button class="ctl" id="play" title="播放或暂停（空格）" aria-label="播放或暂停">Ⅱ</button>
+<button class="ctl" id="next" title="下一幕（→）" aria-label="下一幕">▶</button>
+<span id="time">00:00 / 00:30</span>
+<input id="scrub" aria-label="全片进度" type="range" min="0" max="30" step="0.05" value="0">
+<span id="chapter">1 / 3</span>
+<button class="ctl" id="hide" title="隐藏控制条（H）">净屏</button>
+</nav><button class="ctl" id="restore" aria-label="显示播放控制">显示控制</button></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.shot')],
+  lens=scenes.map(s=>+s.dataset.len),
+  starts=lens.map((_,i)=>lens.slice(0,i).reduce((a,b)=>a+b,0)),
+  total=lens.reduce((a,b)=>a+b,0),
+  times=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0'),
+  elements=scenes.map(s=>[...s.querySelectorAll('[data-at]')]);
+scenes.forEach((s,i)=>{
+  s.insertAdjacentHTML('afterbegin','<header class="mast"><b>情景短片</b><span>OUTLINE / 样板</span></header>');
+  s.insertAdjacentHTML('beforeend','<footer class="folio"><span>样板 · 文案与图示请按主题替换</span><span class="pg">'+String(i+1).padStart(2,'0')+'—'+String(scenes.length).padStart(2,'0')+'</span></footer>');
+});
+const query=new URLSearchParams(location.search), root=document.documentElement,
+  screenEl=$('#screen'), scrub=$('#scrub');
+let idx=-1,time=0,last=performance.now(),raf=0,
+  playing=!matchMedia('(prefers-reduced-motion: reduce)').matches && !query.has('pause'),
+  mobile=false;
+function size(){
+  mobile=innerWidth<650&&innerHeight>innerWidth;root.classList.toggle('mobile',mobile);
+  root.style.setProperty('--scale',String(Math.min(screenEl.clientWidth/1440,screenEl.clientHeight/810)));
+}
+function clean(v){root.classList.toggle('clean',v);size()}
+function locate(t){for(let i=scenes.length-1;i>=0;i--)if(t>=starts[i])return i;return 0}
+function sceneHook(name,local){
+  if(name==='三段推进'){
+    const step=[0,3.2,6.4].filter(n=>local>=n).length-1;
+    document.querySelectorAll('#steps .step').forEach((el,j)=>{
+      el.classList.toggle('active',j===step);el.classList.toggle('done',j<step);
+    });
+  }
+}
+function draw(){
+  const i=locate(time),local=time-starts[i];
+  if(i!==idx){
+    scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',String(k!==i))});
+    idx=i;screenEl.scrollTop=0;$('#chapter').textContent=(i+1)+' / '+scenes.length+'　'+scenes[i].dataset.name;
+  }
+  for(const el of elements[i]){
+    const p=Math.max(0,Math.min(1,(local-Number(el.dataset.at))/.64)),
+      v=1-(1-p)**3,offset=(1-v)*(el.dataset.move==='right'?32:14);
+    el.style.opacity=String(v);
+    el.style.transform=el.dataset.move==='right'?'translateX('+offset+'px)':'translateY('+offset+'px)';
+    el.style.pointerEvents=p<.01?'none':'';
+    if(el.matches('button,.refs'))el.inert=p<.01;
+  }
+  sceneHook(scenes[i].dataset.name,local);
+  scrub.value=String(time);scrub.setAttribute('aria-valuetext',times(time)+'，'+scenes[i].dataset.name);
+  $('#time').textContent=times(time)+' / '+times(total);
+  $('#play').textContent=time>=total?'↻':playing?'Ⅱ':'▷';
+}
+function frame(now){if(playing){time=Math.min(total,time+(now-last)/1000);if(time>=total)playing=false;draw()}last=now;raf=playing?requestAnimationFrame(frame):0}
+function wake(){last=performance.now();if(!raf&&playing)raf=requestAnimationFrame(frame);draw()}
+function jump(t){time=Math.min(total,Math.max(0,t));if(time>=total)playing=false;wake()}
+function toggle(){if(time>=total){time=0;playing=true}else playing=!playing;wake()}
+function go(i){jump(starts[Math.min(scenes.length-1,Math.max(0,i))])}
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#play').onclick=toggle;
+$('#hide').onclick=()=>clean(true);$('#restore').onclick=()=>clean(false);
+screenEl.addEventListener('click',e=>{if(root.classList.contains('clean')&&!e.target.closest('button'))clean(false)});
+scrub.max=String(total);scrub.oninput=()=>jump(Number(scrub.value));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+  playing=false;jump(starts[scenes.findIndex(s=>s.dataset.name===b.dataset.jump)]+6);
+});
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')||(e.target.matches('button')&&[' ','Enter'].includes(e.key)))return;
+  if(e.key===' '){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}
+  else if(e.key.toLowerCase()==='h')clean(!root.classList.contains('clean'));
+  else if(e.key.toLowerCase()==='r')go(idx);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;wake()}});
+addEventListener('resize',size);new ResizeObserver(size).observe(screenEl);size();
+if(query.get('clean')==='1')clean(true);
+let n=Number(query.get('scene')||1);if(!Number.isSafeInteger(n)||n<1||n>scenes.length)n=1;
+time=starts[n-1];if(query.has('pause'))time+=Math.min(6,lens[n-1]-.01);wake();
+</script></body></html>

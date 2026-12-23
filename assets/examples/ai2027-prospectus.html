@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>AI 2027 展望｜「用 AI」这件事会消失</title>
+<style>
+:root{--night:#10211f;--paper:#f3f0e6;--sheet:#fffcf3;--ink:#1e302d;--muted:#526660;--line:#b8c0b4;--hot:#ae3c25;--light:#ff9b78;--mint:#b6dacf;--g:#357462;--rule:rgba(204,230,216,.27);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:'PingFang SC','Microsoft YaHei',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC',SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#091311;font-family:var(--sans);overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f3b29c;outline-offset:3px}button:hover{filter:brightness(1.12)}
+#player{height:100vh;height:100dvh;display:flex;flex-direction:column}#screen{flex:1;min-height:0;position:relative;overflow:hidden}
+#film{position:absolute;top:50%;left:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:var(--paper)}
+.shot{position:absolute;inset:0;padding:0 76px;display:none;isolation:isolate;background:var(--paper);color:var(--ink);overflow:hidden}.shot.on{display:block}.night{background:var(--night);color:var(--paper)}
+.shot:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23666655' opacity='.19' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");background-size:135px}
+.mast,.folio{position:absolute;left:76px;right:76px;display:flex;justify-content:space-between;align-items:center;gap:16px;font:15px/1.4 var(--mono),var(--sans);letter-spacing:.07em}.mast{top:34px;padding-bottom:15px;border-bottom:1px solid var(--line)}.mast b{font:650 18px var(--sans);letter-spacing:.08em}.folio{bottom:26px;color:var(--muted)}.folio .pg{letter-spacing:.14em}.night .mast{border-color:var(--rule)}.night .folio,.night .caption,.night .over,.night .note{color:var(--mint)}
+.body{position:relative;top:106px;max-width:1288px}.over{font:600 18px/1.4 var(--mono),var(--sans);letter-spacing:.09em;color:var(--g);margin:0 0 16px}.head{font-family:var(--serif);font-size:62px;line-height:1.18;letter-spacing:-.045em;margin:0 0 18px}.sub{font-size:24px;line-height:1.6;margin:0;max-width:1020px}.caption{font:17px/1.5 var(--mono),var(--sans);color:var(--muted)}.note{font:18px/1.55 var(--sans);color:var(--muted)}.hot{color:var(--hot)}.night .hot{color:var(--light)}
+.concl{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font:600 26px/1.5 var(--serif)}.night .concl{border-color:var(--rule);color:var(--paper)}[data-at]{will-change:transform,opacity}
+/* 01 下沉地层 */
+.hero .body{top:132px}.hero .head{font-size:76px;line-height:1.14;color:var(--paper);max-width:1120px}.hero .sub{color:var(--mint)}.hero .strata-hero{position:absolute;left:76px;right:76px;bottom:92px;opacity:.9}.strata-hero svg{width:100%;display:block}
+/* 02 操作闸门 */
+.gates{margin-top:34px;border-top:2px solid var(--ink)}.gate{display:grid;grid-template-columns:88px 300px 1fr 170px;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}.gate .idx{font:17px var(--mono);color:var(--g)}.gate h3{font:600 30px var(--serif);margin:0}.gate p{font-size:20px/1.55 var(--sans);color:var(--muted);margin:0}.gate .tag{font:15px var(--mono);color:var(--hot);text-align:right}
+/* 03 可见度曲线 */
+.curvebox{background:#1b332e;border:1px solid #49655e;padding:24px 30px 18px;margin-top:24px}.curvebox svg{width:100%;display:block;overflow:visible}.curvebox .tick-year{font:16px var(--mono);fill:var(--mint)}.curvebox .tick-label{font:600 20px var(--serif);fill:var(--mint)}.curvebox .tick.active .tick-year,.curvebox .tick.active .tick-label{fill:var(--light)}
+/* 04 双轨时序 */
+.tracks-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;margin-top:22px}.tracks{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tracks svg{width:100%;display:block}.tracks text{font-family:var(--sans);fill:var(--ink)}.tracks .lane{font:600 20px var(--serif)}.tracks .step-ttl{font:600 18px var(--sans)}.tracks .step-cap{font:14px var(--sans);fill:var(--muted)}.side-note{border-left:2px solid var(--hot);padding:8px 0 8px 22px;font:20px/1.6 var(--sans);color:var(--muted)}
+/* 05 三层剖面 */
+.strata-grid{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:start;margin-top:22px}.strata-fig{margin:0}.strata-fig svg{width:100%;display:block}.strata-fig text{font-family:var(--sans)}.strata-fig .layer-name{font:600 26px var(--serif)}.strata-fig .layer-q{font:16px var(--sans)}.strata-fig .layer-box{fill:#e0e9dc;stroke:#8f9e92;stroke-width:1.4}.strata-fig .layer-box.on{fill:#f4dbc6;stroke:var(--hot);stroke-width:2.2}.strata-fig .layer-box.seen{fill:#eaf0e5}.strata-fig .layer-name.on{fill:#78402b}.legend-line{display:flex;gap:22px;padding-top:14px;margin-top:14px;border-top:1px solid var(--rule);font:16px var(--sans);color:var(--mint)}
+/* 06 授权梯度 */
+.grade-tabs{display:flex;align-items:center;gap:10px;margin:18px 0 18px}.grade-tabs span{color:var(--muted);font-size:16px;margin-right:8px}.grade-tabs button{border:1px solid #87988a;background:transparent;color:var(--ink);padding:8px 16px;font:17px var(--sans)}.grade-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.grade-body{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:stretch}.gauge{display:flex;flex-direction:column;justify-content:flex-end;border-left:2px solid var(--ink);padding-left:18px;min-height:250px}.gauge .gbar{height:40px;background:var(--line);margin-top:10px;display:flex;align-items:center;padding:0 14px;font:15px var(--mono);color:var(--muted)}.gauge .gbar.on{background:var(--hot);color:var(--paper)}.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.gcell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;background:var(--sheet)}.gcell .k{font:15px var(--mono);color:var(--g)}.gcell b{display:block;font:600 22px var(--serif);margin:8px 0 5px}.gcell p{font:17px/1.5 var(--sans);color:var(--muted);margin:0}
+/* 07 可逆性坡度 */
+.slope-wrap{border-top:1px solid var(--rule);padding-top:16px;margin-top:24px}.slope-wrap svg{width:100%;display:block}.slope-wrap text{font-family:var(--sans)}.slope-wrap .zone{font:600 24px var(--serif)}.slope-wrap .cap{font:16px var(--sans);fill:var(--mint)}.slope-wrap .zbox{fill:rgba(255,255,255,.03);stroke:#49655e;stroke-width:1.2}.slope-wrap .zbox.on{fill:rgba(255,155,120,.14);stroke:var(--light);stroke-width:2}.slope-wrap .zline{fill:none;stroke:var(--light);stroke-width:2.2;stroke-dasharray:7 6}.slope-wrap .zlabel{font:15px var(--mono);fill:var(--light)}
+/* 08 普通一天 */
+.dayline{margin-top:28px;border-left:2px solid var(--line);padding-left:34px}.daystep{position:relative;padding:15px 0 17px;border-bottom:1px solid var(--line)}.daystep:before{content:'';position:absolute;left:-42px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--g)}.daystep.call:before{background:var(--hot);border-color:var(--hot)}.daystep .t{font:15px var(--mono);color:var(--g)}.daystep.call .t{color:var(--hot)}.daystep h3{font:600 26px var(--serif);margin:6px 0 4px}.daystep p{font:18px/1.5 var(--sans);color:var(--muted);margin:0}
+/* 09 上游三层 */
+.uplayer{display:grid;grid-template-columns:220px 1fr;border-top:1px solid var(--rule);padding:22px 0}.uplayer .lv{font:600 28px var(--serif);color:var(--light)}.uplayer .lv small{display:block;font:15px var(--mono);color:var(--mint);margin-bottom:8px}.uplayer p{font:21px/1.6 var(--sans);color:var(--paper);margin:0;border-left:1px solid var(--rule);padding-left:30px}
+/* 10 三道闸门 */
+.fences{margin-top:28px;border-top:1px solid var(--line)}.fence{display:grid;grid-template-columns:60px 240px 1fr 320px;gap:22px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);opacity:.38}.fence.lit{opacity:1;background:#f5e7de}.fence .bar{height:46px;border-left:5px solid var(--line)}.fence.lit .bar{border-color:var(--hot)}.fence h3{font:600 25px var(--serif);margin:0;color:var(--ink)}.fence p{font:18px/1.5 var(--sans);color:var(--muted);margin:0}.fence .act{font:17px/1.5 var(--sans);color:var(--hot)}
+/* 11 能力地图 */
+.mapfig{border-top:1px solid var(--rule);padding-top:18px;margin-top:22px}.mapfig svg{width:100%;display:block}.mapfig text{font-family:var(--sans);fill:var(--paper)}.mapfig .mno{font:16px var(--mono);fill:var(--light)}.mapfig .mttl{font:600 21px var(--serif)}.mapfig .mcap{font:15px var(--sans);fill:var(--mint)}.refs{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.refs button{background:transparent;border:1px solid #6d8b7e;color:var(--mint);font:15px/1.45 var(--sans);padding:7px 12px}.refs button:hover{background:rgba(182,218,207,.14)}
+/* 12 收束 */
+.closer .head{font-size:58px;line-height:1.28;color:var(--paper);max-width:1120px}.q{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}.q div{border-top:1px solid var(--rule);padding-top:16px;font:20px/1.55 var(--sans);color:var(--mint)}.q b{display:block;font:16px var(--mono);color:var(--light);margin-bottom:8px}
+/* 控制条 */
+#nav{flex:0 0 auto;display:flex;gap:14px;align-items:center;justify-content:center;padding:10px 16px max(10px,env(safe-area-inset-bottom));color:#e8eee7;background:#10201d;border-top:1px solid #31443d;font:14px var(--mono),var(--sans);z-index:10;min-height:54px}.ctl{border:1px solid #54695e;color:#f1f4ee;background:#1e332d;min-width:35px;height:31px;padding:4px 8px}.ctl:hover{background:#385047}#scrub{accent-color:#ef9b7d;width:min(32vw,510px);cursor:pointer}#time{font-variant-numeric:tabular-nums}#chapter{width:210px;color:#bbcec3;white-space:nowrap}
+#restore{display:none;position:fixed;right:10px;bottom:10px;opacity:0;z-index:14}.clean #nav{display:none}.clean #restore{display:block}.clean #restore:hover,.clean #restore:focus-visible{opacity:1}
+html.mobile #film{position:relative;left:0;top:0;transform:none;width:100%;max-width:680px;height:auto;min-height:100%;margin:auto}html.mobile #screen{overflow:auto;background:var(--paper)}html.mobile .shot{position:relative;padding:22px 20px 24px;min-height:calc(100dvh - 65px)}
+html.mobile .mast,html.mobile .folio{position:static}html.mobile .mast{font-size:10px}html.mobile .body{top:0;margin-top:26px}html.mobile .over{font-size:14px;margin-bottom:10px}html.mobile .head,html.mobile .hero .head,html.mobile .closer .head{font-size:33px}html.mobile .sub{font-size:17px}
+html.mobile .gate{grid-template-columns:44px 1fr;gap:8px;padding:14px 0}html.mobile .gate h3{font-size:21px}html.mobile .gate p,html.mobile .gate .tag{grid-column:2;font-size:14px;text-align:left}
+html.mobile .tracks-grid,html.mobile .strata-grid,html.mobile .grade-body{grid-template-columns:1fr;gap:16px;margin-top:14px}html.mobile .tracks svg,html.mobile .strata-fig svg,html.mobile .slope-wrap svg,html.mobile .mapfig svg,html.mobile .strata-hero{display:none}html.mobile .curvebox{padding:12px}html.mobile .ggrid{grid-template-columns:1fr}html.mobile .gcell{padding:13px}html.mobile .gcell b{font-size:19px}html.mobile .gauge{min-height:0}
+html.mobile .fence{grid-template-columns:26px 1fr;gap:8px;padding:12px 4px}html.mobile .fence h3{font-size:21px}html.mobile .fence p,html.mobile .fence .act{grid-column:2;font-size:14px}
+html.mobile .dayline{padding-left:24px}html.mobile .daystep h3{font-size:21px}html.mobile .daystep p{font-size:15px}html.mobile .uplayer{grid-template-columns:1fr;padding:15px 0}html.mobile .uplayer p{border-left:0;padding-left:0;font-size:16px}html.mobile .q{grid-template-columns:1fr;gap:12px}
+html.mobile #nav{gap:6px;flex-wrap:wrap;padding:6px}html.mobile #chapter{display:none}html.mobile #scrub{width:20vw}html.mobile #time{font-size:12px}
+</style></head><body><div id="player"><main aria-label="AI 2027 展望情景短片" id="screen"><div id="film">
+
+<section class="shot night hero" data-len="9" data-name="开场 · 沉下去">
+  <div class="body"><p class="over" data-at=".3">AI 2027　/　一个判断</p>
+    <h1 class="head" data-at=".8">2027，<br><span class="hot">「用 AI」这件事会消失</span></h1>
+    <p class="sub" data-at="1.8">不是 AI 变少了，是它沉进了流程、设备和岗位，变得像电一样不用特意打开。</p>
+    <p class="caption" data-at="3.0">本片 · 用四道分界线，看清 2027 到底变了什么</p></div>
+  <div class="strata-hero" data-at="1.2"><svg viewBox="0 0 1288 200" aria-hidden="true">
+    <line x1="0" y1="42" x2="1288" y2="42" stroke="rgba(182,218,207,.32)" stroke-width="1.4"/>
+    <line x1="0" y1="102" x2="1288" y2="102" stroke="rgba(182,218,207,.32)" stroke-width="1.4"/>
+    <line x1="0" y1="162" x2="1288" y2="162" stroke="rgba(182,218,207,.32)" stroke-width="1.4"/>
+    <line x1="0" y1="196" x2="1288" y2="196" stroke="rgba(182,218,207,.16)" stroke-width="1" stroke-dasharray="5 8"/>
+    <text x="8" y="28" fill="rgba(182,218,207,.58)" font-size="15" font-family="var(--mono)">SURFACE / 要亲手打开</text>
+    <text x="8" y="88" fill="rgba(182,218,207,.58)" font-size="15" font-family="var(--mono)">PROCESS / 被流程调用</text>
+    <text x="8" y="148" fill="rgba(182,218,207,.58)" font-size="15" font-family="var(--mono)">BASE / 沉入基础设施</text>
+    <circle cx="1160" cy="72" r="24" fill="#10211f" stroke="#ff9b78" stroke-width="2"/>
+    <text x="1160" y="78" text-anchor="middle" fill="#ff9b78" font-size="14" font-family="var(--mono)">AI</text>
+    <path d="M1160 102V136" stroke="#ff9b78" stroke-width="1.6" stroke-dasharray="4 6"/>
+    <circle cx="1160" cy="162" r="24" fill="rgba(255,155,120,.12)" stroke="#ff9b78" stroke-width="1.6" stroke-dasharray="4 5"/>
+  </svg></div>
+</section>
+
+<section class="shot" data-len="12" data-name="今天为什么还看得见">
+  <div class="body"><p class="over" data-at=".2">起点　/　2026 年的三个动作</p>
+    <h2 class="head" data-at=".6">每一次使用，<br>都要人亲手开一次门</h2>
+    <div class="gates">
+      <div class="gate" data-at="1.4"><span class="idx">01</span><h3>找入口</h3><p>先想起「这件事可以问 AI」，再切到那个窗口。</p><span class="tag">手动发起</span></div>
+      <div class="gate" data-at="2.6"><span class="idx">02</span><h3>喂上下文</h3><p>把背景、标准、目标重新交代一遍，换个任务再来一次。</p><span class="tag">手动搬运</span></div>
+      <div class="gate" data-at="3.8"><span class="idx">03</span><h3>搬结果</h3><p>把答案从对话框挪进真正干活的地方，再核一遍。</p><span class="tag">手动收尾</span></div>
+    </div>
+    <p class="concl" data-at="5.6">这三道门只要还关着，AI 就还停在「工具层」。</p>
+  </div>
+</section>
+
+<section class="shot night" data-len="14" data-name="分界 · 可见度曲线">
+  <div class="body"><p class="over" data-at=".2">分界　/　不是能力，是可见度</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">越重要，越看不见</h2>
+    <div class="curvebox" data-at="1.2">
+      <svg viewBox="0 0 1280 230" role="img" aria-label="2024 到 2027 人需要主动发起的比例持续下降的曲线">
+        <line x1="60" y1="192" x2="1220" y2="192" stroke="#49655e" stroke-width="1.5"/>
+        <line x1="60" y1="24" x2="60" y2="192" stroke="#49655e" stroke-width="1.5"/>
+        <text x="72" y="42" class="tick-year">需要人主动发起</text>
+        <path d="M120 52 C 300 56, 380 96, 450 108 C 600 130, 680 150, 780 158 C 920 170, 1030 180, 1110 182" fill="none" stroke="#b6dacf" stroke-width="2.4"/>
+        <path id="visTail" d="M120 52 C 300 56, 380 96, 450 108 C 600 130, 680 150, 780 158 C 920 170, 1030 180, 1110 182" fill="none" stroke="#ff9b78" stroke-width="3.4" stroke-dasharray="1100" stroke-dashoffset="1100"/>
+        <g class="tick" data-t="0"><line x1="120" y1="52" x2="120" y2="192" stroke="#49655e" stroke-dasharray="3 5"/><text class="tick-year" x="120" y="216" text-anchor="middle">2024</text><text class="tick-label" x="120" y="152" text-anchor="middle">对话</text></g>
+        <g class="tick" data-t="1"><line x1="450" y1="108" x2="450" y2="192" stroke="#49655e" stroke-dasharray="3 5"/><text class="tick-year" x="450" y="216" text-anchor="middle">2025</text><text class="tick-label" x="450" y="88" text-anchor="middle">副驾</text></g>
+        <g class="tick" data-t="2"><line x1="780" y1="158" x2="780" y2="192" stroke="#49655e" stroke-dasharray="3 5"/><text class="tick-year" x="780" y="216" text-anchor="middle">2026</text><text class="tick-label" x="780" y="138" text-anchor="middle">工作流</text></g>
+        <g class="tick" data-t="3"><line x1="1110" y1="182" x2="1110" y2="192" stroke="#49655e" stroke-dasharray="3 5"/><text class="tick-year" x="1110" y="216" text-anchor="middle">2027</text><text class="tick-label" x="1110" y="162" text-anchor="middle">基础设施</text></g>
+        <circle id="visMarker" cx="120" cy="52" r="9" fill="#ff9b78"/>
+      </svg>
+    </div>
+    <p class="concl" data-at="10.4">2027 的分界不是模型有多强，而是人不再需要特意发起。</p>
+  </div>
+</section>
+
+<section class="shot" data-len="15" data-name="变化一 · 从发问到触发">
+  <div class="body"><p class="over" data-at=".2">变化一　/　交互方式</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">从「我问它」，<br>变成「事情发生了」</h2>
+    <div class="tracks-grid">
+      <figure class="tracks" data-at="1.2" aria-label="人发起与事件触发双轨时序">
+        <svg id="trackSvg" viewBox="0 0 900 300" role="img"></svg>
+      </figure>
+      <div class="side-note" data-at="2.0">触发条件写在流程里，不再写在聊天框里。人只在例外处被叫到。</div>
+    </div>
+    <p class="concl" data-at="10.8">界面不会消失，但「打开界面」不再是工作的起点。</p>
+  </div>
+</section>
+
+<section class="shot night" data-len="15" data-name="变化二 · 三层剖面">
+  <div class="body"><p class="over" data-at=".2">变化二　/　组织形态</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">AI 从一层工具，<br>长成三层结构</h2>
+    <div class="strata-grid">
+      <figure class="strata-fig" data-at="1.2" aria-label="制度层、岗位层、交互层三层剖面">
+        <svg id="strataSvg" viewBox="0 0 860 360" role="img"></svg>
+        <div class="legend-line">亮色 = 正在成形的一层　·　浅色 = 已就位</div>
+      </figure>
+      <div class="side-note" style="border-color:var(--light);color:var(--mint)" data-at="2.0">底层不需要人点开，顶层才需要人署名。中间那层，是 2027 真正的新增物。</div>
+    </div>
+  </div>
+</section>
+
+<section class="shot" data-len="14" data-name="授权梯度">
+  <div class="body"><p class="over" data-at=".2">变化二续　/　授权怎么给</p>
+    <h2 class="head" style="font-size:56px" data-at=".6">同一个 AI，<br>有三种授权档位</h2>
+    <div class="grade-tabs" data-at="1.2"><span>切换档位</span>
+      <button data-grade="suggest" aria-pressed="true">01 建议</button>
+      <button data-grade="act" aria-pressed="false">02 执行</button>
+      <button data-grade="sign" aria-pressed="false">03 签署</button>
+    </div>
+    <div class="grade-body" data-at="1.6">
+      <div class="gauge"><div class="gbar" data-g="2">03 签署 · 对外生效</div><div class="gbar" data-g="1">02 执行 · 改动物料</div><div class="gbar" data-g="0">01 建议 · 只出方案</div></div>
+      <div class="ggrid">
+        <div class="gcell"><span class="k">人做什么</span><b id="gHuman"></b><p id="gHumanDesc"></p></div>
+        <div class="gcell"><span class="k">AI 做什么</span><b id="gAi"></b><p id="gAiDesc"></p></div>
+        <div class="gcell"><span class="k">留痕方式</span><b id="gLog"></b><p id="gLogDesc"></p></div>
+        <div class="gcell"><span class="k">出错谁担</span><b id="gRisk"></b><p id="gRiskDesc"></p></div>
+      </div>
+    </div>
+    <p class="concl" data-at="2.4">授权不是开关，是一条可以逐档放开的刻度。</p>
+  </div>
+</section>
+
+<section class="shot night" data-len="15" data-name="变化三 · 沉进物理世界">
+  <div class="body"><p class="over" data-at=".2">变化三　/　可逆性</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">进了物理世界，<br>先画一条不可逆线</h2>
+    <div class="slope-wrap" data-at="1.2">
+      <svg viewBox="0 0 1280 320" role="img" aria-label="数字动作可回滚与物理动作不可逆之间的边界剖面">
+        <rect id="zoneA" class="zbox" x="30" y="46" width="490" height="230" rx="3"/>
+        <rect id="zoneB" class="zbox" x="760" y="46" width="490" height="230" rx="3"/>
+        <text class="zone" x="60" y="98" fill="var(--paper)">数字动作</text>
+        <text class="cap" x="60" y="138">可回滚 · 可重发 · 可撤销</text>
+        <text class="cap" x="60" y="176">错了改一版，代价是时间</text>
+        <text class="cap" x="60" y="214">靠日志与版本兜底</text>
+        <text class="zone" x="790" y="98" fill="var(--paper)">物理动作</text>
+        <text class="cap" x="790" y="138">设备 · 产线 · 人身</text>
+        <text class="cap" x="790" y="176">做完就收不回来</text>
+        <text class="cap" x="790" y="214">靠边界与急停兜底</text>
+        <line id="zLine" class="zline" x1="620" y1="30" x2="620" y2="290"/>
+        <text id="zLabel" class="zlabel" x="620" y="308" text-anchor="middle">IRREVERSIBLE / 不可逆边界</text>
+        <path id="zLoop" d="M520 238 C 560 238, 560 262, 620 262 C 680 262, 680 238, 760 238" fill="none" stroke="#b6dacf" stroke-width="1.8" stroke-dasharray="5 6" opacity=".3"/>
+      </svg>
+    </div>
+    <p class="concl" data-at="9.6">数字世界靠日志兜底，物理世界靠边界兜底。</p>
+  </div>
+</section>
+
+<section class="shot" data-len="12" data-name="一个普通的工作日">
+  <div class="body"><p class="over" data-at=".2">现场　/　没有「打开 AI」这一步</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">一天里，人只被叫到一次</h2>
+    <div class="dayline">
+      <div class="daystep" data-at="1.0"><span class="t">T + 00:00</span><h3>异常发生</h3><p>一个偏离常态的信号进来，触发条件命中，流程自己启动。</p></div>
+      <div class="daystep" data-at="2.6"><span class="t">T + 00:04</span><h3>按档位处置</h3><p>在授权范围内的部分自动完成，全过程留痕。</p></div>
+      <div class="daystep call" data-at="4.2"><span class="t">T + 00:11</span><h3>超出档位，叫人</h3><p>碰到不可逆或责任边界，系统停下并把上下文一并交上来。</p></div>
+      <div class="daystep" data-at="5.8"><span class="t">T + 00:14</span><h3>人定夺后闭环</h3><p>人只处理这一处例外，不必盯着前面每一步。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shot night" data-len="12" data-name="人剩下的位置">
+  <div class="body"><p class="over" data-at=".2">分工　/　人往上游走了一层</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">人不再做操作员，<br>做定义者</h2>
+    <div class="uplayer" data-at="1.4"><div class="lv"><small>UPSTREAM 01</small>定目标</div><p>决定要什么、什么算完成。这句话不写清，下面就无法授权。</p></div>
+    <div class="uplayer" data-at="2.6"><div class="lv"><small>UPSTREAM 02</small>划边界</div><p>决定哪些事它不能自己决定，哪些动作必须先停下来问人。</p></div>
+    <div class="uplayer" data-at="3.8"><div class="lv"><small>UPSTREAM 03</small>担后果</div><p>权力可以下沉给系统，责任只能留在人这一层。</p></div>
+  </div>
+</section>
+
+<section class="shot" data-len="14" data-name="三条不可越过的线">
+  <div class="body"><p class="over" data-at=".2">边界　/　什么时候必须停</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">沉得下去，<br>也得浮得上来</h2>
+    <div class="fences" id="fences">
+      <div class="fence" data-i="0"><span class="bar"></span><h3>不可解释</h3><p>说不清依据、版本和触发原因</p><span class="act">停止交付，先补可追溯路径</span></div>
+      <div class="fence" data-i="1"><span class="bar"></span><h3>不可追责</h3><p>出了问题找不到签署人和决策链</p><span class="act">停止自动执行，转人工定夺</span></div>
+      <div class="fence" data-i="2"><span class="bar"></span><h3>不可逆</h3><p>动作会落在设备、人员或对外承诺上</p><span class="act">停在边界前，等人确认</span></div>
+    </div>
+    <p class="concl" data-at="10.2">能自动化的前提，是知道什么时候必须浮上来找人。</p>
+  </div>
+</section>
+
+<section class="shot night" data-len="13" data-name="一张 2027 的能力地图">
+  <div class="body"><p class="over" data-at=".2">总图　/　把四道分界线放在一起</p>
+    <h2 class="head" style="font-size:58px" data-at=".6">不是功能清单，<br>是四道分界线</h2>
+    <div class="mapfig" data-at="1.2">
+      <svg viewBox="0 0 1280 220" role="img" aria-label="可见度、触发、授权、边界四道分界线总图">
+        <line x1="30" y1="188" x2="1250" y2="188" stroke="rgba(182,218,207,.35)" stroke-width="1.5"/>
+        <g><rect x="30" y="56" width="280" height="108" fill="rgba(255,255,255,.03)" stroke="#49655e"/><text class="mno" x="50" y="84">01 / VISIBILITY</text><text class="mttl" x="50" y="118">看不见</text><text class="mcap" x="50" y="146">从发起，到沉入基础设施</text></g>
+        <g><rect x="345" y="56" width="280" height="108" fill="rgba(255,255,255,.03)" stroke="#49655e"/><text class="mno" x="365" y="84">02 / TRIGGER</text><text class="mttl" x="365" y="118">被触发</text><text class="mcap" x="365" y="146">从提问，到事件启动流程</text></g>
+        <g><rect x="660" y="56" width="280" height="108" fill="rgba(255,255,255,.03)" stroke="#49655e"/><text class="mno" x="680" y="84">03 / AUTHORITY</text><text class="mttl" x="680" y="118">有档位</text><text class="mcap" x="680" y="146">从建议，到逐档放开授权</text></g>
+        <g><rect x="975" y="56" width="275" height="108" fill="rgba(255,155,120,.09)" stroke="#ff9b78"/><text class="mno" x="995" y="84">04 / BOUNDARY</text><text class="mttl" x="995" y="118">会停下</text><text class="mcap" x="995" y="146">不可解释、不可追责、不可逆</text></g>
+      </svg>
+      <div class="refs" data-at="3.0">
+        <button data-jump="分界 · 可见度曲线">回看 01 · 可见度</button>
+        <button data-jump="变化一 · 从发问到触发">回看 02 · 触发</button>
+        <button data-jump="授权梯度">回看 03 · 授权</button>
+        <button data-jump="三条不可越过的线">回看 04 · 边界</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shot closer" data-len="10" data-name="一句话收束">
+  <div class="body"><p class="over" data-at=".3">2027</p>
+    <h1 class="head" data-at=".9">别问 AI 会不会替你工作。<br>问：你的流程里，<br><span class="hot">哪一环还非要人亲手打开它？</span></h1>
+    <div class="q">
+      <div data-at="2.6"><b>问题 01</b>哪一环还在靠人手动发起？</div>
+      <div data-at="3.5"><b>问题 02</b>哪一档授权还不敢往上放？</div>
+      <div data-at="4.4"><b>问题 03</b>哪一条边界，现在还没划？</div>
+    </div>
+  </div>
+</section>
+
+</div></main><nav aria-label="影片控制" id="nav">
+<button class="ctl" id="prev" title="上一幕（←）" aria-label="上一幕">◀</button>
+<button class="ctl" id="play" title="播放或暂停（空格）" aria-label="播放或暂停">Ⅱ</button>
+<button class="ctl" id="next" title="下一幕（→）" aria-label="下一幕">▶</button>
+<span id="time">00:00 / 02:35</span>
+<input id="scrub" aria-label="全片进度" type="range" min="0" max="155" step="0.05" value="0">
+<span id="chapter">1 / 12</span>
+<button class="ctl" id="hide" title="隐藏控制条（H）">净屏</button>
+</nav><button class="ctl" id="restore" aria-label="显示播放控制">显示控制</button></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.shot')],
+  lens=scenes.map(s=>+s.dataset.len),
+  starts=lens.map((_,i)=>lens.slice(0,i).reduce((a,b)=>a+b,0)),
+  total=lens.reduce((a,b)=>a+b,0),
+  times=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0'),
+  elements=scenes.map(s=>[...s.querySelectorAll('[data-at]')]);
+scenes.forEach((s,i)=>{
+  s.insertAdjacentHTML('afterbegin','<header class="mast"><b>AI 2027 展望</b><span>PROSPECTUS　/　「用 AI」会消失</span></header>');
+  s.insertAdjacentHTML('beforeend','<footer class="folio"><span>观点与图示为结构性推演，不构成预测</span><span class="pg">'+String(i+1).padStart(2,'0')+'—'+String(scenes.length).padStart(2,'0')+'</span></footer>');
+});
+const query=new URLSearchParams(location.search), root=document.documentElement,
+  screenEl=$('#screen'), scrub=$('#scrub');
+let idx=-1,time=0,last=performance.now(),raf=0,
+  playing=!matchMedia('(prefers-reduced-motion: reduce)').matches && !query.has('pause'),
+  mobile=false, manualGrade=null, shownGrade='';
+function size(){
+  mobile=innerWidth<650&&innerHeight>innerWidth;root.classList.toggle('mobile',mobile);
+  root.style.setProperty('--scale',String(Math.min(screenEl.clientWidth/1440,screenEl.clientHeight/810)));
+}
+function clean(v){root.classList.toggle('clean',v);size()}
+function locate(t){for(let i=scenes.length-1;i>=0;i--)if(t>=starts[i])return i;return 0}
+const svgNS='http://www.w3.org/2000/svg';
+function svgEl(parent,tag,attrs,txt){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;parent.append(e);return e}
+// 04 双轨时序：上轨人发起，下轨事件触发
+const trackSvg=$('#trackSvg');
+svgEl(trackSvg,'line',{x1:20,x2:880,y1:148,y2:148,stroke:'#bac3b7','stroke-width':1});
+svgEl(trackSvg,'text',{x:20,y:52,class:'lane'},'人发起 · 2026');
+svgEl(trackSvg,'text',{x:20,y:236,class:'lane'},'事件触发 · 2027');
+const topNodes=[],botNodes=[];
+[[120,'提问'],[340,'等待'],[560,'阅读'],[780,'搬运']].forEach(([x,t])=>{
+  const g=svgEl(trackSvg,'g',{class:'tnode'});svgEl(g,'rect',{x,y:64,width:140,height:56,rx:2,stroke:'#8f9e92',fill:'#fffcf3'});svgEl(g,'text',{x:x+16,y:98,class:'step-ttl'},t);topNodes.push(g);
+  if(topNodes.length<4)svgEl(trackSvg,'path',{d:'M'+(x+140)+' 92H'+(x+80),fill:'none',stroke:'#bac3b7','stroke-width':1.6});
+});
+[[120,'事件'],[340,'命中规则'],[560,'按档位执行'],[780,'例外叫人']].forEach(([x,t])=>{
+  const g=svgEl(trackSvg,'g',{class:'bnode'});svgEl(g,'rect',{x,y:208,width:140,height:56,rx:2,stroke:'#8f9e92',fill:'#fffcf3'});svgEl(g,'text',{x:x+16,y:242,class:'step-ttl'},t);botNodes.push(g);
+});
+function trackTime(local){
+  const step=[0,3.0,6.0,9.0,12.0].filter(n=>local>=n).length-1;
+  topNodes.forEach((g,j)=>{g.querySelector('rect').setAttribute('fill',j<Math.max(1,step)?'#f2eee4':'#fffcf3');g.style.opacity=step>=2?.45:1});
+  botNodes.forEach((g,j)=>{g.querySelector('rect').setAttribute('fill',j<step?'#e0e9dc':j===step?'#f4dbc6':'#fffcf3');g.querySelector('rect').setAttribute('stroke',j===step?'#ae3c25':'#8f9e92')});
+}
+// 05 三层剖面
+const strataSvg=$('#strataSvg');
+const layers=[
+  [34,'交互层','谁触发 · 不需要点开',0],
+  [148,'岗位层','谁执行 · 有目标与留痕',1],
+  [262,'制度层','谁署名 · 有边界与责任',2]
+];
+const layerBoxes=layers.map(([y,name,q,i])=>{
+  const g=svgEl(strataSvg,'g',{'data-i':i});
+  svgEl(g,'rect',{x:20,y,width:820,height:96,rx:2,class:'layer-box'});
+  svgEl(g,'text',{x:44,y:y+44,class:'layer-name'},name);
+  svgEl(g,'text',{x:44,y:y+74,class:'layer-q'},q);
+  return g;
+});
+function strataTime(local){
+  const step=[0,3.5,7.0,10.5].filter(n=>local>=n).length-1;
+  layerBoxes.forEach((g,j)=>{
+    const box=g.querySelector('.layer-box'),ttl=g.querySelector('.layer-name');
+    box.classList.toggle('on',j===step);box.classList.toggle('seen',j<step);ttl.classList.toggle('on',j===step);
+  });
+}
+function curveTime(local){
+  const pts=[[120,52],[450,108],[780,158],[1110,182]],marks=[0,3.2,6.6,10.0],
+    step=marks.filter(n=>local>=n).length-1;
+  const [x0,y0]=pts[Math.max(0,step-1)],[x1,y1]=pts[step],
+    k=step===0?0:Math.min(1,(local-marks[step])/1.6);
+  const x=step===0?120:x0+(x1-x0)*k,y=step===0?52:y0+(y1-y0)*k;
+  $('#visMarker').setAttribute('cx',String(x));$('#visMarker').setAttribute('cy',String(y));
+  $('#visTail').setAttribute('stroke-dashoffset',String(1100-(x-120)));
+  document.querySelectorAll('.curvebox .tick').forEach((g,i)=>g.classList.toggle('active',i===step));
+}
+function slopeTime(local){
+  $('#zoneA').classList.toggle('on',local>=0.8);
+  $('#zLine').style.opacity=local>=4.0?1:.25;
+  $('#zLabel').style.opacity=local>=4.0?1:.25;
+  $('#zoneB').classList.toggle('on',local>=8.0);
+  $('#zLoop').style.opacity=local>=11.0?1:.3;
+}
+function fenceTime(local){[0.8,4.8,8.8].forEach((at,i)=>$('#fences .fence[data-i="'+i+'"]').classList.toggle('lit',local>=at))}
+// 06 授权梯度
+const grades={
+  suggest:{human:'决定与采用',hD:'看完方案，决定用不用、怎么用',ai:'只给方案',aD:'给选项与依据，不动任何真实对象',log:'建议记录',lD:'保留生成版本与参考来源',risk:'人',rD:'系统不产生外部后果'},
+  act:{human:'定范围与验收',hD:'划清可动的范围和完成标准',ai:'在范围内执行',aD:'调用工具、改动物料，全程留痕',log:'执行流水',lD:'触发条件、步骤、结果与回滚点',risk:'人担结果',rD:'超范围即停，不由系统自行放宽'},
+  sign:{human:'签署与对外负责',hD:'只在不可逆或高影响处亲自署名',ai:'备齐依据待签',aD:'把上下文、后果评估与草案一并交上',log:'签署链',lD:'谁授权、谁签署、何时生效可回溯',risk:'签署人',rD:'一旦对外生效，责任不转移给系统'}
+};
+function grade(g){
+  if(shownGrade===g)return;shownGrade=g;
+  const d=grades[g];
+  $('#gHuman').textContent=d.human;$('#gHumanDesc').textContent=d.hD;
+  $('#gAi').textContent=d.ai;$('#gAiDesc').textContent=d.aD;
+  $('#gLog').textContent=d.log;$('#gLogDesc').textContent=d.lD;
+  $('#gRisk').textContent=d.risk;$('#gRiskDesc').textContent=d.rD;
+  const level=g==='suggest'?0:g==='act'?1:2;
+  document.querySelectorAll('.gauge .gbar').forEach((el,i)=>el.classList.toggle('on',i<=level));
+  document.querySelectorAll('[data-grade]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.grade===g)));
+}
+document.querySelectorAll('[data-grade]').forEach(btn=>btn.addEventListener('click',()=>{manualGrade=btn.dataset.grade;playing=false;wake()}));
+function sceneHook(name,local){
+  if(name==='分界 · 可见度曲线')curveTime(local);
+  else if(name==='变化一 · 从发问到触发')trackTime(local);
+  else if(name==='变化二 · 三层剖面')strataTime(local);
+  else if(name==='授权梯度')grade(manualGrade||(local>=9.5?'sign':local>=4.5?'act':'suggest'));
+  else if(name==='变化三 · 沉进物理世界')slopeTime(local);
+  else if(name==='三条不可越过的线')fenceTime(local);
+  if(name!=='授权梯度')manualGrade=null;
+}
+function draw(){
+  const i=locate(time),local=time-starts[i];
+  if(i!==idx){
+    scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',String(k!==i))});
+    idx=i;screenEl.scrollTop=0;$('#chapter').textContent=(i+1)+' / '+scenes.length+'　'+scenes[i].dataset.name;
+  }
+  for(const el of elements[i]){
+    const p=Math.max(0,Math.min(1,(local-Number(el.dataset.at))/.64)),
+      v=1-(1-p)**3,offset=(1-v)*(el.dataset.move==='right'?32:14);
+    el.style.opacity=String(v);
+    el.style.transform=el.dataset.move==='right'?'translateX('+offset+'px)':'translateY('+offset+'px)';
+    el.style.pointerEvents=p<.01?'none':'';
+    if(el.matches('button,.refs'))el.inert=p<.01;
+  }
+  sceneHook(scenes[i].dataset.name,local);
+  scrub.value=String(time);scrub.setAttribute('aria-valuetext',times(time)+'，'+scenes[i].dataset.name);
+  $('#time').textContent=times(time)+' / '+times(total);
+  $('#play').textContent=time>=total?'↻':playing?'Ⅱ':'▷';
+}
+function frame(now){if(playing){time=Math.min(total,time+(now-last)/1000);if(time>=total)playing=false;draw()}last=now;raf=playing?requestAnimationFrame(frame):0}
+function wake(){last=performance.now();if(!raf&&playing)raf=requestAnimationFrame(frame);draw()}
+function jump(t){time=Math.min(total,Math.max(0,t));if(time>=total)playing=false;wake()}
+function toggle(){if(time>=total){time=0;playing=true}else playing=!playing;wake()}
+function go(i){jump(starts[Math.min(scenes.length-1,Math.max(0,i))])}
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#play').onclick=toggle;
+$('#hide').onclick=()=>clean(true);$('#restore').onclick=()=>clean(false);
+screenEl.addEventListener('click',e=>{if(root.classList.contains('clean')&&!e.target.closest('button'))clean(false)});
+scrub.max=String(total);scrub.oninput=()=>jump(Number(scrub.value));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+  playing=false;jump(starts[scenes.findIndex(s=>s.dataset.name===b.dataset.jump)]+6);
+});
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')||(e.target.matches('button')&&[' ','Enter'].includes(e.key)))return;
+  if(e.key===' '){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}
+  else if(e.key.toLowerCase()==='h')clean(!root.classList.contains('clean'));
+  else if(e.key.toLowerCase()==='r')go(idx);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;wake()}});
+addEventListener('resize',size);new ResizeObserver(size).observe(screenEl);size();
+if(query.get('clean')==='1')clean(true);
+let n=Number(query.get('scene')||1);if(!Number.isSafeInteger(n)||n<1||n>scenes.length)n=1;
+time=starts[n-1];if(query.has('pause'))time+=Math.min(6,lens[n-1]-.01);wake();
+</script></body></html>
