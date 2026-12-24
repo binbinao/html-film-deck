@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>2027 · Agent Coding 趋势</title>
+<style>
+:root{--night:#10211f;--coal:#17221f;--paper:#f3f0e6;--sheet:#fffcf3;--ink:#1e302d;--muted:#526660;--line:#b8c0b4;--hot:#ae3c25;--light:#ff9b78;--mint:#b6dacf;--g:#357462;--rule:rgba(204,230,216,.27);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:'PingFang SC','Microsoft YaHei',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC',SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#091311;font-family:var(--sans);overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f3b29c;outline-offset:3px}
+#player{height:100vh;height:100dvh;display:flex;flex-direction:column}#screen{flex:1;min-height:0;position:relative;overflow:hidden}
+#film{position:absolute;top:50%;left:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:var(--paper)}
+.shot{position:absolute;inset:0;padding:0 76px;display:none;isolation:isolate;background:var(--paper);color:var(--ink);overflow:hidden}.shot.on{display:block}
+.night{background:var(--night);color:var(--paper)}
+.shot:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23666655' opacity='.19' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");background-size:135px}
+.mast,.folio{position:absolute;left:76px;right:76px;display:flex;justify-content:space-between;align-items:center;font:15px/1.4 var(--mono),var(--sans);letter-spacing:.07em}.mast{top:34px;padding-bottom:15px;border-bottom:1px solid var(--line)}.mast b{font:650 18px var(--sans);letter-spacing:.08em}.folio{bottom:26px;color:var(--muted)}.night .mast{border-color:var(--rule)}.night .folio,.night .caption,.night .over{color:var(--mint)}
+.body{position:relative;top:118px;max-width:1288px}.over{font:600 18px/1.4 var(--mono),var(--sans);letter-spacing:.09em;color:var(--g);margin:0 0 18px}.night .over{color:var(--mint)}
+.head{font-family:var(--serif);font-size:64px;line-height:1.16;letter-spacing:-.045em;margin:0 0 20px}.sub{font-size:24px;line-height:1.6;margin:0;max-width:1040px}.caption{font:17px/1.5 var(--mono),var(--sans);color:var(--muted)}
+.hero .head{font-size:80px;color:var(--paper)}.hero .sub{color:var(--mint)}.hot{color:var(--hot)}.hero .hot{color:var(--light)}
+.console{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}.cell{border:1px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.03)}.cell small{display:block;font:13px var(--mono),var(--sans);letter-spacing:.1em;color:var(--mint);margin-bottom:8px}.cell b{font:600 21px var(--serif);color:var(--paper)}.cell i{display:block;width:8px;height:8px;border-radius:50%;background:var(--light);margin-bottom:10px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}.lane{border:1px solid var(--line);padding:24px;background:var(--sheet)}.lane .no{font:18px var(--mono),var(--sans);color:var(--g)}.lane h3{font:600 30px var(--serif);margin:14px 0 8px}.lane p{font-size:19px;line-height:1.55;color:var(--muted);margin:0}.lane.active{border:2px solid var(--hot);background:#f4dbc6}.lane.done{background:#e0e9dc;border-color:#8ba998}.lane.done .no{color:#2b5046}.concl{font:600 22px/1.5 var(--sans);color:var(--ink);margin:28px 0 0}.night .concl{color:var(--paper)}
+.pack-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:26px}.pack{border:1px solid var(--line);background:var(--sheet)}.prow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.prow:last-child{border-bottom:0}.prow .no{font:16px var(--mono),var(--sans);color:var(--g)}.prow b{font:600 23px var(--serif)}.prow span{font:14px var(--mono),var(--sans);color:var(--muted)}.prow.active{background:#f4dbc6}.prow.done{background:#e0e9dc;opacity:.8}.gate{border:1px solid var(--line);padding:24px;background:#f8f5eb;display:flex;flex-direction:column;justify-content:space-between}.gate h3{font:600 28px var(--serif);margin:0 0 14px}.gate ul{list-style:none;padding:0;margin:0}.gate li{font-size:19px;line-height:1.5;padding:10px 0;border-bottom:1px dashed var(--line);color:var(--muted)}.gate li:before{content:'□ ';color:var(--g)}.gate li.ok:before{content:'■ ';color:var(--hot)}.stamp{align-self:flex-end;border:3px solid var(--hot);color:var(--hot);font:700 30px var(--serif);letter-spacing:.12em;padding:8px 20px;transform:rotate(-7deg);opacity:0;margin-top:18px}.stamp.show{opacity:1}
+.bars{margin-top:36px;border:1px solid var(--line);padding:26px 28px;background:var(--sheet);color:var(--ink)}.bar-row{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center;margin:16px 0}.bar-row .lab{font:600 20px var(--sans)}.bar-row .lab small{display:block;font:14px var(--mono),var(--sans);color:var(--muted);font-weight:400;margin-top:4px}.track{height:38px;background:#dfe5da;border:1px solid var(--line);overflow:hidden}.fill{height:100%;transform-origin:left center;transform:scaleX(0)}#genFill{background:var(--g)}#verifyFill{background:var(--light)}.bottleneck{border-left:4px solid var(--line);padding-left:16px;margin-top:26px}.bottleneck.lit{border-color:var(--hot)}.bottleneck b{font:600 30px var(--serif);display:block}.bottleneck small{font:16px/1.5 var(--mono),var(--sans);color:var(--muted)}
+.mapfig{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:26px}.mapbox{border:1px solid var(--line);background:var(--sheet);padding:16px}.mapbox svg{width:100%;height:auto;display:block}.node rect{fill:var(--sheet);stroke:#899b8a;stroke-width:1.5}.node text{font:600 18px var(--sans);fill:var(--ink)}.node.done rect{fill:#e0e9dc}.node.active rect{fill:#f4dbc6;stroke:var(--hot);stroke-width:2.5}.edge{stroke:#a8b5a6;stroke-width:1.5;fill:none}.rules{border:1px solid var(--line);padding:22px;background:#f8f5eb}.rules h3{font:600 26px var(--serif);margin:0 0 12px}.rule{padding:12px 0;border-bottom:1px dashed var(--line)}.rule:last-child{border-bottom:0}.rule b{display:block;font:600 20px var(--sans)}.rule small{font:15px/1.5 var(--mono),var(--sans);color:var(--muted)}.mobile-list{display:none}
+.auth-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}.auth-tabs>span{font:15px var(--mono),var(--sans);color:var(--mint);margin-right:4px}.auth-tabs button{background:transparent;border:1px solid #899b8a;color:#2b5046;font:16px/1.45 var(--sans);padding:7px 13px}.auth-tabs button[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:var(--paper)}.auth-body{margin-top:14px}.gauge{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.gbar{border:1px solid var(--line);padding:5px 12px;font:14px var(--mono),var(--sans);color:var(--muted);background:var(--sheet)}.gbar.on{background:#f4dbc6;color:var(--ink);border-color:var(--hot)}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acell{border:1px solid var(--line);padding:12px 16px;background:var(--sheet);color:var(--ink)}.acell .k{display:block;font:13px var(--mono),var(--sans);letter-spacing:.08em;color:var(--g);margin-bottom:4px}.acell b{font:600 20px var(--serif)}.acell p{font-size:15px;line-height:1.35;color:var(--muted);margin:3px 0 0}
+.myths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.myth{position:relative;border:1px solid var(--line);padding:24px;background:var(--sheet);min-height:230px}.myth h3{font:600 27px var(--serif);margin:0 0 10px}.myth p{font-size:18px;line-height:1.55;color:var(--muted);margin:0}.myth .stamp{position:absolute;right:16px;bottom:16px;margin:0;font-size:24px;padding:5px 14px}.myth.struck h3{color:var(--muted);text-decoration:line-through}.myth.struck .stamp{opacity:1}
+.qlist{margin-top:30px;border-top:1px solid var(--line)}.qrow{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}.qrow .no{font:18px var(--mono),var(--sans);color:var(--g)}.qrow b{font:600 25px var(--serif)}.refs{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.refs button{background:transparent;border:1px solid #899b8a;color:#2b5046;font:16px/1.45 var(--sans);padding:7px 13px}.refs button:hover{background:#dce6d9}.night .refs button{color:var(--paper);border-color:#7d9b90}.night .refs button:hover{background:rgba(255,255,255,.08)}
+[data-at]{will-change:transform,opacity}
+#nav{flex:0 0 auto;display:flex;gap:14px;align-items:center;justify-content:center;padding:10px 16px max(10px,env(safe-area-inset-bottom));color:#e8eee7;background:#10201d;border-top:1px solid #31443d;font:14px var(--mono),var(--sans);z-index:10;min-height:54px}
+.ctl{border:1px solid #54695e;color:#f1f4ee;background:#1e332d;min-width:35px;height:31px;padding:4px 8px}.ctl:hover{background:#385047}#scrub{accent-color:#ef9b7d;width:min(32vw,510px);cursor:pointer}#time{font-variant-numeric:tabular-nums}#chapter{width:210px;color:#bbcec3;white-space:nowrap}
+#restore{display:none;position:fixed;right:10px;bottom:10px;opacity:0;z-index:14}.clean #nav{display:none}.clean #restore{display:block}.clean #restore:hover,.clean #restore:focus-visible{opacity:1}
+html.mobile #film{position:relative;left:0;top:0;transform:none;width:100%;max-width:680px;height:auto;min-height:100%;margin:auto}
+html.mobile #screen{overflow:auto;background:var(--paper)}html.mobile .shot{position:relative;padding:22px 20px 24px;min-height:calc(100dvh - 65px)}html.mobile .shot svg{max-width:100%;height:auto}
+html.mobile .mast,html.mobile .folio{position:static}html.mobile .mast{font-size:10px}html.mobile .body{top:0;margin-top:28px}html.mobile .head,html.mobile .hero .head{font-size:36px}html.mobile .sub{font-size:17px}
+html.mobile .console{grid-template-columns:1fr 1fr}html.mobile .lanes,html.mobile .pack-grid,html.mobile .mapfig,html.mobile .auth-grid,html.mobile .myths{grid-template-columns:1fr}html.mobile .bar-row{grid-template-columns:1fr;gap:8px}html.mobile .mapbox{display:none}html.mobile .mobile-list{display:block;border:1px solid var(--line);padding:16px 18px;background:var(--sheet);font-size:16px;line-height:1.65;color:var(--muted)}html.mobile .concl{font-size:19px}html.mobile .qrow{grid-template-columns:42px 1fr}html.mobile .qrow b{font-size:21px}
+html.mobile #nav{gap:6px;flex-wrap:wrap;padding:6px}html.mobile #chapter{display:none}html.mobile #scrub{width:20vw}
+</style></head><body><div id="player"><main aria-label="Agent Coding 2027 趋势" id="screen"><div id="film">
+
+<section class="shot night hero" data-id="open" data-len="10" data-name="开场 · 调度时代">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">2027　/　五个迁移</p>
+    <h1 class="head" data-at=".8">Agent Coding 的竞争，<br><span class="hot">从「会写」转向「会调度」</span></h1>
+    <p class="sub" data-at="1.8">当生成一段代码接近零成本，真正稀缺的是：把意图变成可验收的变更，并知道什么时候必须停下来问人。</p>
+    <div class="console" data-at="2.6">
+      <div class="cell" data-at="3.0"><i></i><small>INPUT</small><b>意图与约束</b></div>
+      <div class="cell" data-at="3.5"><i></i><small>PACKAGE</small><b>可验收变更</b></div>
+      <div class="cell" data-at="4.0"><i></i><small>GATE</small><b>测试与审查</b></div>
+      <div class="cell" data-at="4.5"><i></i><small>MERGE</small><b>授权放行</b></div>
+    </div>
+    <p class="concl" data-at="5.4">写代码不再是瓶颈；调度与验证才是。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">01—08</span></footer>
+</section>
+
+<section class="shot" data-id="intake" data-len="14" data-name="迁移一 · 入口">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">迁移 01　/　入口</p>
+    <h2 class="head" data-at=".8">从「打开补全框」，<br>到「提交一张任务单」</h2>
+    <div class="lanes" id="lanes" data-at="1.6">
+      <div class="lane"><span class="no">01 / COMPLETE</span><h3>补全</h3><p>在光标处等下一行；人写一步，AI 跟一步。</p></div>
+      <div class="lane"><span class="no">02 / CHAT</span><h3>对话</h3><p>人把问题讲给窗口，再把答案搬回仓库。</p></div>
+      <div class="lane"><span class="no">03 / TICKET</span><h3>任务单</h3><p>目标、边界、验收写进工单；Agent 自己跑完一段闭环。</p></div>
+    </div>
+    <p class="concl" data-at="11.2">入口一旦变成任务单，Agent 才能跨文件、跨工具、跨时段工作。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">02—08</span></footer>
+</section>
+
+<section class="shot" data-id="pack" data-len="14" data-name="迁移二 · 变更包">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">迁移 02　/　交付物</p>
+    <h2 class="head" data-at=".8">工作单元不再是「一段代码」，<br>而是「一包可验收的变更」</h2>
+    <div class="pack-grid" id="pack" data-at="1.8">
+      <div class="pack">
+        <div class="prow"><span class="no">01</span><b>意图</b><span>为什么改</span></div>
+        <div class="prow"><span class="no">02</span><b>约束</b><span>什么不能碰</span></div>
+        <div class="prow"><span class="no">03</span><b>diff</b><span>改了什么</span></div>
+        <div class="prow"><span class="no">04</span><b>测试证据</b><span>怎么证明</span></div>
+        <div class="prow"><span class="no">05</span><b>回滚路径</b><span>错了怎么退</span></div>
+      </div>
+      <div class="gate"><div><h3>可合并的条件</h3><ul><li>目标与验收对齐</li><li>测试在合并前自动给出证据</li><li>越界动作停在人工闸门前</li></ul></div><div class="stamp" id="packStamp">可验收</div></div>
+    </div>
+    <p class="concl" data-at="11.5">代码只是附件；可验收的证据才是交付物。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">03—08</span></footer>
+</section>
+
+<section class="shot night" data-id="verify" data-len="14" data-name="迁移三 · 验证瓶颈">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">迁移 03　/　瓶颈</p>
+    <h2 class="head" data-at=".8">写代码越便宜，<br><span class="hot">验证越贵</span></h2>
+    <div class="bars" id="verify" data-at="1.8">
+      <div class="bar-row"><div class="lab">Agent 可产出变更<small>生成能力持续上升</small></div><div class="track"><div class="fill" id="genFill"></div></div></div>
+      <div class="bar-row"><div class="lab">团队可验证变更<small>测试、审查与回滚能力</small></div><div class="track"><div class="fill" id="verifyFill"></div></div></div>
+      <div class="bottleneck" id="bottleneck"><b>吞吐上限 = 你能验证多少</b><small>2027 的效率差距，不在生成速度，而在验收带宽。</small></div>
+    </div>
+    <p class="concl" data-at="11.2">当 diff 变便宜，没有证据的 diff 只会变成新的噪音。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">04—08</span></footer>
+</section>
+
+<section class="shot" data-id="context" data-len="14" data-name="迁移四 · 上下文">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">迁移 04　/　上下文</p>
+    <h2 class="head" data-at=".8">从「一段 prompt」，<br>到「一张仓库地图 + 一组硬约束」</h2>
+    <div class="mapfig" data-at="1.8">
+      <div class="mapbox">
+        <svg viewBox="0 0 760 300" role="img" aria-label="从提示词进入仓库地图，再到硬约束的上下文结构">
+          <rect x="18" y="112" width="130" height="64" rx="2" fill="#f4dbc6" stroke="#ae3c25" stroke-width="1.5"/>
+          <text x="83" y="150" text-anchor="middle" font-size="18" font-family="var(--mono)">prompt</text>
+          <path class="edge" d="M148 144H228" stroke-dasharray="5 6"/>
+          <path class="edge" d="M228 144H252M360 58H430M360 144H430M360 230H430"/>
+          <path class="edge" d="M228 144C240 144 240 58 252 58M228 144C240 144 240 230 252 230"/>
+          <g class="node" data-i="0"><rect x="252" y="30" width="108" height="56" rx="2"/><text x="306" y="64" text-anchor="middle">模块图</text></g>
+          <g class="node" data-i="1"><rect x="252" y="116" width="108" height="56" rx="2"/><text x="306" y="150" text-anchor="middle">测试图</text></g>
+          <g class="node" data-i="2"><rect x="252" y="202" width="108" height="56" rx="2"/><text x="306" y="236" text-anchor="middle">接口图</text></g>
+          <g class="node" data-i="3"><rect x="430" y="66" width="128" height="56" rx="2"/><text x="494" y="100" text-anchor="middle">历史决策</text></g>
+          <g class="node" data-i="4"><rect x="430" y="172" width="128" height="56" rx="2"/><text x="494" y="206" text-anchor="middle">验收命令</text></g>
+          <text x="600" y="84" font-size="15" font-family="var(--mono)" fill="#526660">rules /</text>
+          <text x="600" y="112" font-size="15" font-family="var(--mono)" fill="#526660">边界 /</text>
+          <text x="600" y="140" font-size="15" font-family="var(--mono)" fill="#526660">权限</text>
+          <path class="edge" d="M558 100H600M558 200H600" stroke-dasharray="4 6"/>
+        </svg>
+      </div>
+      <div class="rules">
+        <h3>硬约束写进仓库</h3>
+        <div class="rule"><b>AGENTS.md</b><small>团队共用的工作约定与禁止项</small></div>
+        <div class="rule"><b>可执行验收</b><small>测试命令、类型检查与预览入口</small></div>
+        <div class="rule"><b>工具权限边界</b><small>哪些目录可改，哪些动作必须问人</small></div>
+      </div>
+      <div class="mobile-list">仓库地图：模块图 / 测试图 / 接口图 / 历史决策 / 验收命令。硬约束：AGENTS.md、可执行验收命令、工具权限边界。</div>
+    </div>
+    <p class="concl" data-at="11.2">Agent 的能力上限，由它能读懂多少上下文、被允许做什么决定。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">05—08</span></footer>
+</section>
+
+<section class="shot night" data-id="authority" data-len="15" data-name="迁移五 · 授权档位">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">迁移 05　/　授权</p>
+    <h2 class="head" style="font-size:56px" data-at=".8">同一个 Agent，<br>三种可放开的权限</h2>
+    <div class="refs auth-tabs" data-at="1.2"><span>切换档位</span>
+      <button data-auth="suggest" aria-pressed="true">01 建议</button>
+      <button data-auth="patch" aria-pressed="false">02 小步执行</button>
+      <button data-auth="merge" aria-pressed="false">03 自动合并</button>
+    </div>
+    <div class="auth-body" data-at="2.2">
+      <div class="gauge"><div class="gbar" data-g="0">01 建议 · 只出方案</div><div class="gbar" data-g="1">02 小步执行 · 提交变更包</div><div class="gbar" data-g="2">03 自动合并 · 在规则内放行</div></div>
+      <div class="auth-grid">
+        <div class="acell"><span class="k">人做什么</span><b id="authHuman"></b><p id="authHumanDesc"></p></div>
+        <div class="acell"><span class="k">Agent 做什么</span><b id="authAgent"></b><p id="authAgentDesc"></p></div>
+        <div class="acell"><span class="k">需要什么证据</span><b id="authProof"></b><p id="authProofDesc"></p></div>
+        <div class="acell"><span class="k">出错谁担</span><b id="authRisk"></b><p id="authRiskDesc"></p></div>
+      </div>
+    </div>
+    <p class="concl" data-at="11.5">授权不是一次性开关，而是逐档放开的刻度；每上一档，证据要求更高。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">06—08</span></footer>
+</section>
+
+<section class="shot" data-id="myths" data-len="14" data-name="反方 · 三个空头支票">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">反方　/　三个不会兑现的承诺</p>
+    <h2 class="head" data-at=".8">2027 不会自动到来的三件事</h2>
+    <div class="myths" id="myths" data-at="1.6">
+      <div class="myth"><h3>「全自动替代工程师」</h3><p>责任无法外包给模型；越接近对外生效，越需要人签署。</p><div class="stamp">不会</div></div>
+      <div class="myth"><h3>「不用再写测试」</h3><p>生成越多，验证越贵；没有证据的 diff 只是把风险后移。</p><div class="stamp">不会</div></div>
+      <div class="myth"><h3>「一次完成大重构」</h3><p>上下文与回滚成本仍高；小步、可回退依旧是默认姿势。</p><div class="stamp">不会</div></div>
+    </div>
+    <p class="concl" data-at="11.0">越是自动，越需要把「停止条件」写进流程。</p>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">07—08</span></footer>
+</section>
+
+<section class="shot night" data-id="close" data-len="12" data-name="收束 · 准备度">
+  <header class="mast"><b>AGENT CODING 2027</b><span>趋势判断 / 调度台视角</span></header>
+  <div class="body"><p class="over" data-at=".3">收束　/　2027 的准备度</p>
+    <h2 class="head" data-at=".8">别问 Agent 能不能写，<br>问你的团队能不能<span class="hot">接住</span></h2>
+    <div class="qlist">
+      <div class="qrow" data-at="2.6"><span class="no">01</span><b>我们的任务单，写清验收了吗？</b></div>
+      <div class="qrow" data-at="3.4"><span class="no">02</span><b>我们的测试，能在合并前自动给出证据吗？</b></div>
+      <div class="qrow" data-at="4.2"><span class="no">03</span><b>我们的权限，哪一档还不敢放开？</b></div>
+    </div>
+    <div class="refs" data-at="5.6">
+      <button data-jump="intake">回看 · 入口</button>
+      <button data-jump="verify">回看 · 验证</button>
+      <button data-jump="authority">回看 · 授权</button>
+    </div>
+  </div>
+  <footer class="folio"><span>结构性推演 · 非预测</span><span class="pg">08—08</span></footer>
+</section>
+
+</div></main><nav aria-label="影片控制" id="nav">
+<button class="ctl" id="prev" title="上一幕（←）" aria-label="上一幕">◀</button>
+<button class="ctl" id="play" title="播放或暂停（空格）" aria-label="播放或暂停">Ⅱ</button>
+<button class="ctl" id="next" title="下一幕（→）" aria-label="下一幕">▶</button>
+<span id="time">00:00 / 01:47</span>
+<input id="scrub" aria-label="全片进度" type="range" min="0" max="107" step="0.05" value="0">
+<span id="chapter">1 / 8</span>
+<button class="ctl" id="hide" title="隐藏控制条（H）">净屏</button>
+</nav><button class="ctl" id="restore" aria-label="显示播放控制">显示控制</button></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.shot')],
+  lens=scenes.map(s=>+s.dataset.len),
+  starts=lens.map((_,i)=>lens.slice(0,i).reduce((a,b)=>a+b,0)),
+  total=lens.reduce((a,b)=>a+b,0),
+  times=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0'),
+  elements=scenes.map(s=>[...s.querySelectorAll('[data-at]')]);
+const query=new URLSearchParams(location.search), root=document.documentElement,
+  screenEl=$('#screen'), scrub=$('#scrub');
+let idx=-1,time=0,last=performance.now(),raf=0,
+  playing=!matchMedia('(prefers-reduced-motion: reduce)').matches && !query.has('pause'),
+  manualAuth=null, shownAuth='';
+function size(){
+  root.classList.toggle('mobile',innerWidth<650&&innerHeight>innerWidth);
+  root.style.setProperty('--scale',String(Math.min(screenEl.clientWidth/1440,screenEl.clientHeight/810)));
+}
+function clean(v){root.classList.toggle('clean',v);size()}
+function locate(t){for(let i=scenes.length-1;i>=0;i--)if(t>=starts[i])return i;return 0}
+function intakeHook(local){
+  const step=[0,4,8].filter(n=>local>=n).length-1;
+  document.querySelectorAll('#lanes .lane').forEach((el,j)=>{
+    el.classList.toggle('active',j===step);el.classList.toggle('done',j<step);
+  });
+}
+function packHook(local){
+  const step=[0,2.2,4.4,6.6,8.8].filter(n=>local>=n).length-1;
+  document.querySelectorAll('#pack .prow').forEach((el,j)=>{
+    el.classList.toggle('active',j===step);el.classList.toggle('done',j<step);
+  });
+  document.querySelectorAll('#pack .gate li').forEach((el,j)=>el.classList.toggle('ok',step>=j+2));
+  $('#packStamp').classList.toggle('show',step>=4);
+}
+function verifyHook(local){
+  const p=Math.max(0,Math.min(1,local/3));
+  $('#genFill').style.transform='scaleX('+p+')';
+  $('#verifyFill').style.transform='scaleX('+(p*.38)+')';
+  $('#bottleneck').classList.toggle('lit',local>=6);
+}
+function mapHook(local){
+  const step=[0,2.4,4.8,7.2,9.6].filter(n=>local>=n).length-1;
+  document.querySelectorAll('.mapbox .node').forEach((el,j)=>{
+    el.classList.toggle('active',j===step);el.classList.toggle('done',j<step);
+  });
+}
+const authorityData={
+  suggest:{human:'定目标与验收',hD:'说清要什么、什么算完成',agent:'只给方案',aD:'给 diff 草案与取舍，不动真实分支',proof:'参考依据',pD:'相关文件与推理路径',risk:'人',rD:'系统不产生外部后果'},
+  patch:{human:'圈定可改范围',hD:'限定目录、工具与验收命令',agent:'小步提交变更包',aD:'改代码、跑测试，全程留痕',proof:'测试输出',pD:'可复现的命令与结果',risk:'人担结果',rD:'超范围即停，不自行放宽'},
+  merge:{human:'签署放行',hD:'只在规则内放行低风险变更',agent:'自动合并',aD:'按规则合并、记录审计与回滚点',proof:'审计与回滚',pD:'谁授权、何时生效、怎么退回',risk:'签署人',rD:'对外生效后责任仍归签署人'}
+};
+function updateAuth(state){
+  if(shownAuth===state)return;shownAuth=state;
+  const d=authorityData[state];
+  $('#authHuman').textContent=d.human;$('#authHumanDesc').textContent=d.hD;
+  $('#authAgent').textContent=d.agent;$('#authAgentDesc').textContent=d.aD;
+  $('#authProof').textContent=d.proof;$('#authProofDesc').textContent=d.pD;
+  $('#authRisk').textContent=d.risk;$('#authRiskDesc').textContent=d.rD;
+  const level=state==='suggest'?0:state==='patch'?1:2;
+  document.querySelectorAll('.gauge .gbar').forEach((el,i)=>el.classList.toggle('on',i<=level));
+  document.querySelectorAll('[data-auth]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.auth===state)));
+}
+document.querySelectorAll('[data-auth]').forEach(btn=>btn.addEventListener('click',()=>{
+  manualAuth=btn.dataset.auth;playing=false;wake();
+}));
+function mythsHook(local){
+  const step=[3.2,6.8,10.4].filter(n=>local>=n).length-1;
+  document.querySelectorAll('#myths .myth').forEach((el,j)=>el.classList.toggle('struck',j<=step));
+}
+function sceneHook(id,local){
+  if(id!=='authority')manualAuth=null;
+  if(id==='intake')intakeHook(local);
+  else if(id==='pack')packHook(local);
+  else if(id==='verify')verifyHook(local);
+  else if(id==='context')mapHook(local);
+  else if(id==='authority')updateAuth(manualAuth||(local>=10?'merge':local>=5?'patch':'suggest'));
+  else if(id==='myths')mythsHook(local);
+}
+function draw(){
+  const i=locate(time),local=time-starts[i];
+  if(i!==idx){
+    scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',String(k!==i))});
+    idx=i;screenEl.scrollTop=0;$('#chapter').textContent=(i+1)+' / '+scenes.length+'　'+scenes[i].dataset.name;
+  }
+  for(const el of elements[i]){
+    const p=Math.max(0,Math.min(1,(local-Number(el.dataset.at))/.64)),
+      v=1-(1-p)**3,offset=(1-v)*(el.dataset.move==='right'?32:14);
+    el.style.opacity=String(v);
+    el.style.transform=el.dataset.move==='right'?'translateX('+offset+'px)':'translateY('+offset+'px)';
+    el.style.pointerEvents=p<.01?'none':'';
+    if(el.matches('button,.refs'))el.inert=p<.01;
+  }
+  sceneHook(scenes[i].dataset.id,local);
+  scrub.value=String(time);scrub.setAttribute('aria-valuetext',times(time)+'，'+scenes[i].dataset.name);
+  $('#time').textContent=times(time)+' / '+times(total);
+  $('#play').textContent=time>=total?'↻':playing?'Ⅱ':'▷';
+}
+function frame(now){if(playing){time=Math.min(total,time+(now-last)/1000);if(time>=total)playing=false;draw()}last=now;raf=playing?requestAnimationFrame(frame):0}
+function wake(){last=performance.now();if(!raf&&playing)raf=requestAnimationFrame(frame);draw()}
+function jump(t){time=Math.min(total,Math.max(0,t));if(time>=total)playing=false;wake()}
+function toggle(){if(time>=total){time=0;playing=true}else playing=!playing;wake()}
+function go(i){jump(starts[Math.min(scenes.length-1,Math.max(0,i))])}
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#play').onclick=toggle;
+$('#hide').onclick=()=>clean(true);$('#restore').onclick=()=>clean(false);
+screenEl.addEventListener('click',e=>{if(root.classList.contains('clean')&&!e.target.closest('button'))clean(false)});
+scrub.max=String(total);scrub.oninput=()=>jump(Number(scrub.value));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+  playing=false;
+  const target=scenes.findIndex(s=>s.dataset.id===b.dataset.jump);
+  if(target>=0)jump(starts[target]+6);
+});
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')||(e.target.matches('button')&&[' ','Enter'].includes(e.key)))return;
+  if(e.key===' '){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}
+  else if(e.key.toLowerCase()==='h')clean(!root.classList.contains('clean'));
+  else if(e.key.toLowerCase()==='r')go(idx);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;wake()}});
+addEventListener('resize',size);new ResizeObserver(size).observe(screenEl);size();
+if(query.get('clean')==='1')clean(true);
+let n=Number(query.get('scene')||1);if(!Number.isSafeInteger(n)||n<1||n>scenes.length)n=1;
+time=starts[n-1];if(query.has('pause'))time+=Math.min(6,lens[n-1]-.01);wake();
+</script></body></html>
