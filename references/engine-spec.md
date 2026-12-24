@@ -37,13 +37,23 @@ p < .01 时 pointerEvents='none'；button / .refs 同时设 inert=true
 
 ## 3. 脚本化镜头钩子（核心）
 
-普通元素只靠 `data-at` 进场；让片子「会讲事」的是按秒状态机。统一在 `draw()` 末尾按幕名分发：
+每个 `<section class="shot">` 必须同时具备：
+
+- `data-id`：**稳定的逻辑锚点**，只用于 `sceneHook()` 分发与 `data-jump` 定位；导入 WorkBuddy 后即使改幕名也不能变。
+- `data-name`：**展示文案**，只用于章节名与 `aria-valuetext`，可以随时改。
+- `data-len`：本幕秒数。
+
+普通元素只靠 `data-at` 进场；让片子「会讲事」的是按秒状态机。统一在 `draw()` 末尾按 `data-id` 分发：
 
 ```js
-sceneHook(scenes[i].dataset.name, local);
+sceneHook(scenes[i].dataset.id, local);
+
+function sceneHook(id, local) {
+  if (id === 'steps') { /* 阶梯高亮 */ }
+}
 ```
 
-通用写法是「阈值数组 → 当前步 → 更新 DOM 类名/属性」，不另起计时器：
+`sceneHook` 与 `data-jump` 都不得按中文 `data-name` 匹配，否则在可视化编辑器里改幕名会悄悄破坏状态机与回跳。通用写法是「阈值数组 → 当前步 → 更新 DOM 类名/属性」，不另起计时器：
 
 ```js
 const step = [0, 3.2, 6.4, 9.6].filter(n => local >= n).length - 1;
@@ -64,11 +74,11 @@ items.forEach((el, j) => {
 
 交互覆盖（如 `manualGrade` / `manualCase`）只在该幕生效，离开该幕立即清空。中文演示要让图解承担结构表达（剖面对比、层级堆叠、比例条、时序），别用文字分栏硬描述结构，也不要套通用科技渐变卡片。
 
-四种模式的完整可运行实现见 `assets/examples/ai2027-prospectus.html` 的 `sceneHook` 分发（`curveTime` / `trackTime` / `strataTime` / `grade` / `slopeTime` / `fenceTime`）；示例仅演示写法，新项目必须按自身主题重设图解与阈值。
+四种模式的完整可运行实现见 `assets/examples/ai2027-prospectus.html` 的 `sceneHook` 分发（`data-id`：`curve` / `trigger` / `strata` / `grade` / `slope` / `fence` 对应 `curveTime` / `trackTime` / `strataTime` / `grade` / `slopeTime` / `fenceTime`）；示例仅演示写法，新项目必须按自身主题重设图解与阈值。
 
 ## 4. 交互与导航
 
-- `data-jump="幕名"` 按钮：`playing=false; jump(starts[幕索引]+6)`；**目标幕 `data-len` 必须 ≥6s**，否则会直接跳进下一幕。
+- `data-jump="幕 data-id"` 按钮：`playing=false; jump(starts[幕索引]+6)`；**目标幕 `data-len` 必须 ≥6s**，否则会直接跳进下一幕。目标只写 `data-id`，不要写中文幕名。
 - 状态按钮（`data-mode` / `data-grade` 等）：改状态 + 暂停 + `aria-pressed`。
 - 控制条：`#prev/#play/#next/#time/#scrub/#chapter/#hide` 与 `#restore`；`clean` 类隐藏导航、右下角显示恢复按钮，点画面非按钮区域也可恢复。`#chapter` 预留 ≥210px 防止中文幕名截断。
 - 快捷键：空格播放/暂停、←/→ 切幕、H 净屏、R 重播本幕；输入框与按钮焦点态下不截获空格/回车。
@@ -80,7 +90,7 @@ items.forEach((el, j) => {
 - 颜色变量：`--night:#10211f` `--coal:#17221f` `--paper:#f3f0e6` `--sheet:#fffcf3` `--ink:#1e302d` `--muted:#526660` `--line:#b8c0b4` `--hot:#ae3c25` `--light:#ff9b78` `--mint:#b6dacf` `--g:#357462` `--rule:rgba(204,230,216,.27)`。
 - 字体：`Songti SC`/`STSong` 中文大标题、`PingFang SC` 正文、`SFMono-Regular`/`Consolas` 标号与脚注、`Georgia` 大数字；不加载外部字体。
 - 纸张颗粒：`.shot:before` 用 `data:image/svg+xml` 内嵌 `feTurbulence` 噪声，透明度 .14–.18，`z-index:-1`。
-- 画面结构：每幕运行时注入 `.mast` 页眉与 `.folio` 页码；正文容器 `.body{top:106–118px}`，页脚 `bottom:26px`。
+- 画面结构：每幕的 `.mast` 页眉与 `.folio` 页码必须**直接写在静态 HTML** 中（不要用 JS `insertAdjacentHTML` 注入），这样 WorkBuddy 编辑器才能点选改字；正文容器 `.body{top:106–118px}`，页脚 `bottom:26px`。
 
 ## 6. 可访问性
 
@@ -95,14 +105,15 @@ items.forEach((el, j) => {
 3. 每幕 `data-at` 最大秒点 + 0.64s 是否留足阅读时间。
 4. 移动端：新增图解后是否补了 `html.mobile` 规则；隐藏大 SVG 时是否给了替代列表或文字，避免手机端空白。
 5. 改任何一幕 `data-len` 后，后续 `starts[]` 与绝对秒点全位移，需逐幕重验。
+6. 页眉页脚与正文里的 `〔替换：…〕` 占位符是否全部替换；`data-id` 与 `data-jump` 是否使用稳定 id。
+7. 运行 `python3 scripts/validate_film.py <file.html> --check-js`，确认无 FAIL，并处理占位符/体积 warning。
 
 ## 8. 落地 WorkBuddy 空间
 
-- 通过 `library` 技能的 `page` 流程导入，得到 `kind=web`、`ext=html` 的 Page 节点。
-- **编辑态注入**：平台会在 HTML 上加 `/page/page_comm/inject.js`、`data-page-node-id`、`<!--pnid:-->` 注释与 `data-pnid-children`，供可视化编辑器定位节点。作者不要手写这些；导出复刻时也应先剔除。
-- 编辑态与发布态分离，未发布时查询发布态报 `56160 not published`。
-- 位图别直接塞大段 base64：原版数字人图占 57.1% 文件体积；压缩到 WebP ≤400px 宽，超过 50 KB 走空间图片托管。
+平台导入路径、编辑态注入、`library` 技能缺失时的兜底、图片托管与可编辑性约定见 `references/workbuddy.md`。其他 harness 直接交付单文件 HTML，不需要本步骤。
 
 ## 附录：原版实测数据（溯源，非规范）
+
+> 注：随仓库的 `assets/examples/ai2027-prospectus.html` 是 12 幕 / 155 秒的精简重写版（38,822 字节、0 base64、56 处 `data-at`），用于演示结构与写法，**不是**下面这份原版文件。
 
 来源：WorkBuddy 空间 Page「市场洞察数字员工-动效宣传-v5」（nodeId `uwlLi1lCkzjb4xLlZg6nqL`）。177,374 字节、12 幕、163 秒、55 处 `data-at`、6 处 `data-move="right"`、4 处 `data-jump`、3 处 `data-mode`、4 处内联 SVG、1 张内嵌 base64 WebP（97,852 字符，占 57.1%），零 `@keyframes`、零 `transition`、零外部库。原版三种业务化钩子（角色泳道分步亮、多口径三态校验、价格标尺推进）是第 3 节四类模式的历史实例，新项目不要复制其行业内容。

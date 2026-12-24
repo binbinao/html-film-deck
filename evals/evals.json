@@ -1,0 +1,20 @@
+{
+  "skill_name": "html-film-deck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 html-film-deck 做一支 3 幕、约 30 秒的年度展望情景短片，主题自定。交付单文件 HTML，页眉页脚是静态文本，不要残留模板占位符。",
+      "expected_output": "单个自包含 HTML；3 个 shot 各有 data-id、data-name、data-len；所有静态文案（含页眉页脚）在 HTML 标签里；validate_film.py --check-js 通过且无模板占位符警告。"
+    },
+    {
+      "id": 2,
+      "prompt": "把 html-film-deck 模板第二幕的 data-name 改成「新的推进」，保留原有的按秒高亮 hook，并给出修改后的文件。",
+      "expected_output": "只改展示用 data-name；sceneHook 与 data-jump 仍通过 data-id 工作；validate_film.py --check-js 通过；不会回退到按幕名匹配。"
+    },
+    {
+      "id": 3,
+      "prompt": "检查这份 HTML 情景短片是否满足 html-film-deck 的六条硬规则：单文件、1440×810 舞台、data-len/data-at 时间轴、无 CSS 动画、文字留在静态 HTML、无旧主题残留。",
+      "expected_output": "运行 validate_film.py --check-js 并逐条报告命中项；指出外部依赖、CSS 动画、data-name 逻辑耦合、模板占位符与舞台尺寸问题，并给出具体行号。"
+    }
+  ]
+}

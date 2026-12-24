@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><title>情景短片 · 主题中立样板</title>
+<meta name="color-scheme" content="dark"><title>〔替换：片名〕</title>
 <style>
 :root{--night:#10211f;--coal:#17221f;--paper:#f3f0e6;--sheet:#fffcf3;--ink:#1e302d;--muted:#526660;--line:#b8c0b4;--hot:#ae3c25;--light:#ff9b78;--mint:#b6dacf;--g:#357462;--rule:rgba(204,230,216,.27);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:'PingFang SC','Microsoft YaHei',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC',SimSun,serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#091311;font-family:var(--sans);overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f3b29c;outline-offset:3px}
@@ -27,34 +27,40 @@ html.mobile .steps{grid-template-columns:1fr;gap:10px;margin-top:18px}html.mobil
 html.mobile #nav{gap:6px;flex-wrap:wrap;padding:6px}html.mobile #chapter{display:none}html.mobile #scrub{width:20vw}
 </style></head><body><div id="player"><main aria-label="情景短片" id="screen"><div id="film">
 
-<section class="shot night hero" data-len="8" data-name="开场">
+<section class="shot night hero" data-id="open" data-len="8" data-name="开场">
+  <header class="mast"><b>情景短片</b><span>〔替换：页眉主题〕</span></header>
   <div class="body"><p class="over" data-at=".3">SCENE 01　/　开场</p>
     <h1 class="head" data-at=".8">一句<span class="accent">能记住的判断</span></h1>
     <p class="sub" data-at="1.8">把结论放在最前面，再让后面的每一幕去证明它。</p>
-    <p class="caption" data-at="3.0">主题中立样板 · 替换文案、图解与秒点即可开始</p></div>
+    <p class="caption" data-at="3.0">〔替换：一句话注解〕</p></div>
+  <footer class="folio"><span>〔替换：页脚说明〕</span><span class="pg">01—03</span></footer>
 </section>
 
-<section class="shot" data-len="12" data-name="三段推进">
+<section class="shot" data-id="steps" data-len="12" data-name="三段推进">
+  <header class="mast"><b>情景短片</b><span>〔替换：页眉主题〕</span></header>
   <div class="body"><p class="over" data-at=".2">SCENE 02　/　脚本化镜头示例</p>
     <h2 class="head" data-at=".6">按秒推进的结构</h2>
-    <p class="sub" data-at="1.1">下方三块由 sceneHook(name, local) 依时间高亮，不写 CSS 动画。</p>
+    <p class="sub" data-at="1.1">下方三块由 sceneHook(id, local) 依时间高亮，不写 CSS 动画。</p>
     <div class="steps" id="steps">
       <div class="step" data-step="0"><span class="no">01</span><h3>先给结论</h3><p>一句话说清这一幕要立住什么判断。</p></div>
       <div class="step" data-step="1"><span class="no">02</span><h3>再给依据</h3><p>用图解、对照或剖面把结构摆出来。</p></div>
       <div class="step" data-step="2"><span class="no">03</span><h3>最后给动作</h3><p>收束到一条可执行的下一步。</p></div>
     </div>
   </div>
+  <footer class="folio"><span>〔替换：页脚说明〕</span><span class="pg">02—03</span></footer>
 </section>
 
-<section class="shot night" data-len="10" data-name="收束与回看">
+<section class="shot night" data-id="close" data-len="10" data-name="收束与回看">
+  <header class="mast"><b>情景短片</b><span>〔替换：页眉主题〕</span></header>
   <div class="body"><p class="over" data-at=".3">SCENE 03　/　回看</p>
     <h2 class="head" data-at=".8">每个判断，都能点回出处</h2>
     <p class="sub" data-at="1.6">点下面的按钮，播放头会跳回对应镜头并暂停。</p>
     <div class="refs" data-at="2.6">
-      <button data-jump="开场">回看 · 开场</button>
-      <button data-jump="三段推进">回看 · 三段推进</button>
+      <button data-jump="open">回看 · 开场</button>
+      <button data-jump="steps">回看 · 三段推进</button>
     </div>
   </div>
+  <footer class="folio"><span>〔替换：页脚说明〕</span><span class="pg">03—03</span></footer>
 </section>
 
 </div></main><nav aria-label="影片控制" id="nav">
@@ -74,10 +80,6 @@ const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.sho
   total=lens.reduce((a,b)=>a+b,0),
   times=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0'),
   elements=scenes.map(s=>[...s.querySelectorAll('[data-at]')]);
-scenes.forEach((s,i)=>{
-  s.insertAdjacentHTML('afterbegin','<header class="mast"><b>情景短片</b><span>OUTLINE / 样板</span></header>');
-  s.insertAdjacentHTML('beforeend','<footer class="folio"><span>样板 · 文案与图示请按主题替换</span><span class="pg">'+String(i+1).padStart(2,'0')+'—'+String(scenes.length).padStart(2,'0')+'</span></footer>');
-});
 const query=new URLSearchParams(location.search), root=document.documentElement,
   screenEl=$('#screen'), scrub=$('#scrub');
 let idx=-1,time=0,last=performance.now(),raf=0,
@@ -89,8 +91,8 @@ function size(){
 }
 function clean(v){root.classList.toggle('clean',v);size()}
 function locate(t){for(let i=scenes.length-1;i>=0;i--)if(t>=starts[i])return i;return 0}
-function sceneHook(name,local){
-  if(name==='三段推进'){
+function sceneHook(id,local){
+  if(id==='steps'){
     const step=[0,3.2,6.4].filter(n=>local>=n).length-1;
     document.querySelectorAll('#steps .step').forEach((el,j)=>{
       el.classList.toggle('active',j===step);el.classList.toggle('done',j<step);
@@ -111,7 +113,7 @@ function draw(){
     el.style.pointerEvents=p<.01?'none':'';
     if(el.matches('button,.refs'))el.inert=p<.01;
   }
-  sceneHook(scenes[i].dataset.name,local);
+  sceneHook(scenes[i].dataset.id,local);
   scrub.value=String(time);scrub.setAttribute('aria-valuetext',times(time)+'，'+scenes[i].dataset.name);
   $('#time').textContent=times(time)+' / '+times(total);
   $('#play').textContent=time>=total?'↻':playing?'Ⅱ':'▷';
@@ -126,7 +128,7 @@ $('#hide').onclick=()=>clean(true);$('#restore').onclick=()=>clean(false);
 screenEl.addEventListener('click',e=>{if(root.classList.contains('clean')&&!e.target.closest('button'))clean(false)});
 scrub.max=String(total);scrub.oninput=()=>jump(Number(scrub.value));
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
-  playing=false;jump(starts[scenes.findIndex(s=>s.dataset.name===b.dataset.jump)]+6);
+  playing=false;jump(starts[scenes.findIndex(s=>s.dataset.id===b.dataset.jump)]+6);
 });
 addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')||(e.target.matches('button')&&[' ','Enter'].includes(e.key)))return;
